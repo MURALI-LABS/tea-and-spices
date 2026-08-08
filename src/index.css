@@ -1,1 +1,170 @@
 @import "tailwindcss";
+
+@theme {
+  /* ---- Typography ---- */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* ---- Brand palette: deep forest greens ---- */
+  --color-leaf-50: #f2f8f4;
+  --color-leaf-100: #dfeee4;
+  --color-leaf-200: #c1dccb;
+  --color-leaf-300: #96c2a8;
+  --color-leaf-400: #67a283;
+  --color-leaf-500: #478666;
+  --color-leaf-600: #356b51;
+  --color-leaf-700: #2b5742;
+  --color-leaf-800: #234636;
+  --color-leaf-900: #1b3a2d;
+  --color-leaf-950: #0e241b;
+
+  /* ---- Warm cream backgrounds ---- */
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #faf5ea;
+  --color-cream-200: #f3ead9;
+
+  /* ---- Gold accent ---- */
+  --color-gold-300: #f3d99b;
+  --color-gold-400: #e9c270;
+  --color-gold-500: #dcaa4b;
+  --color-gold-600: #c08a2b;
+
+  /* ---- Animations ---- */
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shine: shine 2.5s linear infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes shine {
+    0% {
+      background-position: 200% center, 0 0;
+    }
+    100% {
+      background-position: -200% center, 0 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-gray-800 antialiased;
+  }
+
+  ::selection {
+    @apply bg-gold-400/40 text-leaf-950;
+  }
+
+  /* Accessible focus rings everywhere */
+  :focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--color-gold-500) 65%, transparent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Slim, on-brand scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-leaf-300);
+    border-radius: 999px;
+    border: 2px solid var(--color-cream-100);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-leaf-500);
+  }
+}
+
+@layer utilities {
+  /* Frosted glassmorphism */
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+
+  .glass-dark {
+    background: rgba(14, 36, 27, 0.45);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  /* Layered soft shadows */
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(20, 40, 30, 0.04),
+      0 8px 24px -8px rgba(20, 40, 30, 0.12);
+  }
+
+  .shadow-lift {
+    box-shadow:
+      0 2px 4px rgba(20, 40, 30, 0.05),
+      0 18px 40px -12px rgba(20, 40, 30, 0.22);
+  }
+
+  /* Gradient headline text */
+  .text-gradient {
+    background: linear-gradient(120deg, var(--color-gold-300), var(--color-gold-500) 55%, var(--color-leaf-300));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Animated shimmer for primary buttons. The shine is layered on top of
+     the Tailwind gradient (bg-gradient-to-r + from-* / to-* set
+     --tw-gradient-stops) so the button keeps its solid gradient fill. */
+  .btn-shine {
+    background-image:
+      linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.35) 50%,
+        transparent 80%
+      ),
+      linear-gradient(var(--tw-gradient-stops));
+    background-size: 200% 100%, 100% 100%;
+    background-position: 0 0, 0 0;
+    background-repeat: no-repeat;
+  }
+  .btn-shine:hover {
+    animation: shine 1.6s linear infinite;
+  }
+
+  /* Subtle grain/gradient wash used on hero + auth */
+  .bg-wash {
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(220, 170, 75, 0.18), transparent 60%),
+      radial-gradient(900px 480px at -10% 110%, rgba(53, 107, 81, 0.22), transparent 60%),
+      var(--color-cream-50);
+  }
+}
